@@ -1,0 +1,226 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0b0e14;
+}
+
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* HUD Layout */
+#hud {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.hud-top, .hud-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.hud-bottom {
+    align-items: flex-end;
+}
+
+/* Tactical Panels */
+.panel {
+    background: rgba(12, 18, 28, 0.82);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-left: 4px solid #3b82f6;
+    border-radius: 6px;
+    padding: 14px 18px;
+    color: #f1f5f9;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Dispatch Radio */
+.dispatch-box {
+    max-width: 420px;
+}
+
+.panel-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #60a5fa;
+    margin-bottom: 6px;
+}
+
+#dispatch-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+}
+
+#mission-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.status-patrol {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid #10b981;
+}
+
+.status-pursuit {
+    background: rgba(239, 68, 68, 0.25);
+    color: #f87171;
+    border: 1px solid #ef4444;
+    animation: pulseRed 1s infinite alternate;
+}
+
+/* Stats Box */
+.stats-box {
+    min-width: 210px;
+    border-left: 1px solid rgba(59, 130, 246, 0.4);
+    border-right: 4px solid #3b82f6;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.stat-row:last-child {
+    margin-bottom: 0;
+}
+
+#siren-status.off {
+    color: #94a3b8;
+}
+
+#siren-status.on {
+    color: #ef4444;
+    font-weight: 800;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+/* Speedometer & Controls */
+.speedometer {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #38bdf8;
+    min-width: 150px;
+    text-align: center;
+}
+
+.speedometer small {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.controls-hint {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    border-left: 1px solid rgba(59, 130, 246, 0.4);
+    border-bottom: 3px solid #3b82f6;
+}
+
+.controls-hint strong {
+    color: #60a5fa;
+    background: rgba(30, 41, 59, 0.9);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid #475569;
+}
+
+/* Start Overlay */
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(7, 11, 19, 0.88);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+.modal {
+    background: #111827;
+    border: 1px solid #3b82f6;
+    border-top: 5px solid #2563eb;
+    border-radius: 10px;
+    padding: 40px;
+    max-width: 460px;
+    text-align: center;
+    color: #f8fafc;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.modal h1 {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: #60a5fa;
+}
+
+.modal p {
+    font-size: 0.95rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+#start-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+}
+
+@keyframes pulseRed {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
