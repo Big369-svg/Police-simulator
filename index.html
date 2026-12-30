@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metro Patrol 3D - Police Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D Viewport Container -->
+    <div id="game-container"></div>
+
+    <!-- Police HUD Overlay -->
+    <div id="hud">
+        <div class="hud-top">
+            <div class="panel dispatch-box">
+                <div class="panel-header">DISPATCH RADIO // CH-1</div>
+                <div id="dispatch-text">Unit 42, patrolling Sector 4. Stand by for calls.</div>
+                <div id="mission-status" class="status-patrol">STATUS: ON PATROL</div>
+            </div>
+
+            <div class="panel stats-box">
+                <div class="stat-row"><span>SCORE:</span> <span id="score-val">0</span></div>
+                <div class="stat-row"><span>ARRESTS / STOPS:</span> <span id="stops-val">0</span></div>
+                <div class="stat-row"><span>SIREN:</span> <span id="siren-status" class="off">OFF</span></div>
+            </div>
+        </div>
+
+        <div class="hud-bottom">
+            <div class="panel speedometer">
+                <span id="speed-val">0</span> <small>KM/H</small>
+            </div>
+            <div class="panel controls-hint">
+                <strong>W/A/S/D</strong> Drive &nbsp;|&nbsp; 
+                <strong>SPACE</strong> Brake &nbsp;|&nbsp; 
+                <strong>E</strong> Lights & Siren &nbsp;|&nbsp; 
+                <strong>F</strong> Pull Over / Action &nbsp;|&nbsp; 
+                <strong>C</strong> Camera
+            </div>
+        </div>
+    </div>
+
+    <!-- Start / Pause Screen -->
+    <div id="overlay">
+        <div class="modal">
+            <h1>METRO PATROL 3D</h1>
+            <p>Patrol the city streets, respond to active pursuits, and pull over speeding suspects.</p>
+            <button id="start-btn">START SHIFT</button>
+        </div>
+    </div>
+
+    <!-- Three.js Library (r128 via CDN for zero-build GitHub Pages hosting) -->
+    <script src="https://cloudflare.com"></script>
+    
+    <!-- Simulator Modules (Parts 3 & 4) -->
+    <script src="world.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
